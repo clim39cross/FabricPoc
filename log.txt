@@ -1,0 +1,407 @@
+onnection Name Value: 'MicrOpay_AU2'
+Input Tables: eivAdditionsDeductions, _ipvRBEmpTransCostingALL
+Output Table: Opt_Employee_Trans_Costing
+Spark Version: 3.5.1.5.4.20251001.1
+✅ Spark configured for legacy datetime compatibility (READ and WRITE)
+Libraries imported successfully
+=== AVAILABLE TABLES IN LAKEHOUSE ===
+Table: _ipvRBEmpTransCostingALL (Database: chimcobldhq2agag851i0k3f8cikqk2v9h42ap32ds)
+Table: eivAdditionsDeductions (Database: chimcobldhq2agag851i0k3f8cikqk2v9h42ap32ds)
+Table: opt_employee_trans_costing (Database: chimcobldhq2agag851i0k3f8cikqk2v9h42ap32ds)
+
+Total tables found: 3
+
+Table Availability Check:
+  eivAdditionsDeductions: ✅ EXISTS
+  _ipvRBEmpTransCostingALL: ✅ EXISTS
+✅ Successfully loaded eivAdditionsDeductions
+Additions/Deductions Records: 151
+Additions/Deductions Schema:
+root
+ |-- Add/Ded ID: integer (nullable = true)
+ |-- Add/Ded TD ID: integer (nullable = true)
+ |-- Code: string (nullable = true)
+ |-- Description: string (nullable = true)
+ |-- Shortcut Key: string (nullable = true)
+ |-- iCategory: integer (nullable = true)
+ |-- Category: string (nullable = true)
+ |-- iType: integer (nullable = true)
+ |-- Type: string (nullable = true)
+ |-- Amount: double (nullable = true)
+ |-- Rate: double (nullable = true)
+ |-- Percent: double (nullable = true)
+ |-- Unit: double (nullable = true)
+ |-- Unit Description: string (nullable = true)
+ |-- Formula: integer (nullable = true)
+ |-- iHours: integer (nullable = true)
+ |-- Hours: string (nullable = true)
+ |-- iOvertimeHourType: integer (nullable = true)
+ |-- Overtime Type: string (nullable = true)
+ |-- bIncludeUnpaidLeave: boolean (nullable = true)
+ |-- Include Unpaid Leave: string (nullable = true)
+ |-- Specify Hours in Transaction: string (nullable = true)
+ |-- Rate Type ID: integer (nullable = true)
+ |-- iEmployeeSuper: integer (nullable = true)
+ |-- Include in Deduction Calculation: string (nullable = true)
+ |-- Process Deduction Calculation: string (nullable = true)
+ |-- bEmployeeContribution: boolean (nullable = true)
+ |-- Employee Contribution: string (nullable = true)
+ |-- bPublicHoliday: boolean (nullable = true)
+ |-- Public Holiday: string (nullable = true)
+ |-- bExtraLeave: boolean (nullable = true)
+ |-- Extra Leave: string (nullable = true)
+ |-- iInclude_ProcessLoading: integer (nullable = true)
+ |-- Include/Process Loading: string (nullable = true)
+ |-- bReducingBalance: boolean (nullable = true)
+ |-- Reducing Balance: string (nullable = true)
+ |-- bCostSplit: boolean (nullable = true)
+ |-- Apply Costing Split: string (nullable = true)
+ |-- Alternate Add/Ded ID: integer (nullable = true)
+ |-- Cost Account ID: integer (nullable = true)
+ |-- bIncludeRDOHours: boolean (nullable = true)
+ |-- Include RDO Hours: string (nullable = true)
+ |-- bRDODeduct: boolean (nullable = true)
+ |-- RDO Deduct: string (nullable = true)
+ |-- Allowance/Deduction ID: integer (nullable = true)
+ |-- iPaymentSummary: integer (nullable = true)
+ |-- Payment Summary: string (nullable = true)
+ |-- STP2 Reporting Group ID: integer (nullable = true)
+ |-- STP2 Reporting Group: string (nullable = true)
+ |-- STP2 Reporting Subgroup ID: integer (nullable = true)
+ |-- STP2 Reporting Subgroup: string (nullable = true)
+ |-- STP2 Other Alllowance Description ID: integer (nullable = true)
+ |-- STP2 Other Alllowance Description: string (nullable = true)
+ |-- bStp2IsOTE: boolean (nullable = true)
+ |-- STP2 OTE: string (nullable = true)
+
+
+Additions/Deductions Sample Data:
++----------+-------------+----+-------------------------------+------------+---------+-------------------+-----+------+------+-----+-------+----+----------------+-------+------+--------+-----------------+-------------+-------------------+--------------------+----------------------------+------------+--------------+--------------------------------+-----------------------------+---------------------+---------------------+--------------+--------------+-----------+-----------+-----------------------+-----------------------+----------------+----------------+----------+-------------------+--------------------+---------------+----------------+-----------------+----------+----------+----------------------+---------------+------------------------------------+-----------------------+--------------------+--------------------------+-----------------------+------------------------------------+---------------------------------+----------+--------+
+|Add/Ded ID|Add/Ded TD ID|Code|Description                    |Shortcut Key|iCategory|Category           |iType|Type  |Amount|Rate |Percent|Unit|Unit Description|Formula|iHours|Hours   |iOvertimeHourType|Overtime Type|bIncludeUnpaidLeave|Include Unpaid Leave|Specify Hours in Transaction|Rate Type ID|iEmployeeSuper|Include in Deduction Calculation|Process Deduction Calculation|bEmployeeContribution|Employee Contribution|bPublicHoliday|Public Holiday|bExtraLeave|Extra Leave|iInclude_ProcessLoading|Include/Process Loading|bReducingBalance|Reducing Balance|bCostSplit|Apply Costing Split|Alternate Add/Ded ID|Cost Account ID|bIncludeRDOHours|Include RDO Hours|bRDODeduct|RDO Deduct|Allowance/Deduction ID|iPaymentSummary|Payment Summary                     |STP2 Reporting Group ID|STP2 Reporting Group|STP2 Reporting Subgroup ID|STP2 Reporting Subgroup|STP2 Other Alllowance Description ID|STP2 Other Alllowance Description|bStp2IsOTE|STP2 OTE|
++----------+-------------+----+-------------------------------+------------+---------+-------------------+-----+------+------+-----+-------+----+----------------+-------+------+--------+-----------------+-------------+-------------------+--------------------+----------------------------+------------+--------------+--------------------------------+-----------------------------+---------------------+---------------------+--------------+--------------+-----------+-----------+-----------------------+-----------------------+----------------+----------------+----------+-------------------+--------------------+---------------+----------------+-----------------+----------+----------+----------------------+---------------+------------------------------------+-----------------------+--------------------+--------------------------+-----------------------+------------------------------------+---------------------------------+----------+--------+
+|97        |0            |AB16|UNIFORM ALLOWANCE              |una         |0        |Addition Before Tax|0    |Amount|13.62 |0.0  |0.0    |0.0 |                |NULL   |8     |Selected|0                |Actual       |false              |No                  |No                          |1           |0             |Yes                             |No                           |false                |No                   |false         |No            |false      |No         |1                      |No                     |false           |No              |false     |No                 |0                   |0              |false           |No               |false     |No        |56                    |2              |Include in Allowances (not in Gross)|8                      |Allowance Items     |15                        |OD - Other Allowance   |5                                   |U1 - Uniform                     |false     |No      |
+|109       |0            |AA07|FLAT RATE CAR ALLOWANCE        |car         |3        |Addition After Tax |0    |Amount|0.0   |0.0  |0.0    |0.0 |                |NULL   |8     |Selected|0                |Actual       |false              |No                  |No                          |1           |1             |No                              |No                           |false                |No                   |false         |No            |false      |No         |1                      |No                     |false           |No              |false     |No                 |0                   |0              |false           |No               |false     |No        |45                    |2              |Include in Allowances (not in Gross)|8                      |Allowance Items     |15                        |OD - Other Allowance   |4                                   |V1 - Private Vehicle             |false     |No      |
+|110       |0            |AA09|MEAL ALLOWANCE (ORDINARY HOURS)|mr          |3        |Addition After Tax |3    |Unit  |0.0   |13.95|0.0    |0.0 |ML              |NULL   |8     |Selected|0                |Actual       |false              |No                  |No                          |1           |1             |No                              |No                           |false                |No                   |false         |No            |false      |No         |1                      |No                     |false           |No              |false     |No                 |0                   |0              |false           |No               |false     |No        |0                     |0              |Exclude from Payment Summary        |8                      |Allowance Items     |15                        |OD - Other Allowance   |6                                   |ND - Non Deductible              |false     |No      |
+|142       |0            |AA11|WORKING FROM HOME ALLOWANCE    |wfh         |3        |Addition After Tax |0    |Amount|20.0  |0.0  |0.0    |0.0 |                |NULL   |8     |Selected|0                |Actual       |false              |No                  |No                          |1           |1             |No                              |No                           |false                |No                   |false         |No            |false      |No         |1                      |No                     |false           |No              |false     |No                 |0                   |0              |false           |No               |false     |No        |0                     |0              |Exclude from Payment Summary        |8                      |Allowance Items     |15                        |OD - Other Allowance   |2                                   |H1 - Home Office                 |false     |No      |
+|153       |0            |AA12|OTHER VEHCILES (NOT CAR)       |mvp         |3        |Addition After Tax |3    |Unit  |0.0   |0.85 |0.0    |0.0 |KLM             |NULL   |8     |Selected|0                |Actual       |false              |No                  |No                          |1           |1             |No                              |No                           |false                |No                   |false         |No            |false      |No         |1                      |No                     |false           |No              |false     |No                 |0                   |0              |false           |No               |false     |No        |0                     |0              |Exclude from Payment Summary        |8                      |Allowance Items     |15                        |OD - Other Allowance   |4                                   |V1 - Private Vehicle             |false     |No      |
++----------+-------------+----+-------------------------------+------------+---------+-------------------+-----+------+------+-----+-------+----+----------------+-------+------+--------+-----------------+-------------+-------------------+--------------------+----------------------------+------------+--------------+--------------------------------+-----------------------------+---------------------+---------------------+--------------+--------------+-----------+-----------+-----------------------+-----------------------+----------------+----------------+----------+-------------------+--------------------+---------------+----------------+-----------------+----------+----------+----------------------+---------------+------------------------------------+-----------------------+--------------------+--------------------------+-----------------------+------------------------------------+---------------------------------+----------+--------+
+only showing top 5 rows
+
+✅ Successfully loaded _ipvRBEmpTransCostingALL
+Transaction Records: 24
+Transactions Schema:
+root
+ |-- Employee ID: integer (nullable = true)
+ |-- Employee Code: string (nullable = true)
+ |-- Surname: string (nullable = true)
+ |-- First Name: string (nullable = true)
+ |-- Middle Name: string (nullable = true)
+ |-- Preferred Name: string (nullable = true)
+ |-- Given Names: string (nullable = true)
+ |-- Other Names: string (nullable = true)
+ |-- Full Name: string (nullable = true)
+ |-- Surname with Initials: string (nullable = true)
+ |-- Initials: string (nullable = true)
+ |-- Title: string (nullable = true)
+ |-- Gender: string (nullable = true)
+ |-- Marital Status: string (nullable = true)
+ |-- Date Of Birth: timestamp (nullable = true)
+ |-- Age: string (nullable = true)
+ |-- Hired Date: timestamp (nullable = true)
+ |-- Years of Service: string (nullable = true)
+ |-- Aboriginal/Torres Strait: string (nullable = true)
+ |-- Physical Street: string (nullable = true)
+ |-- Physical Suburb: string (nullable = true)
+ |-- Physical State: string (nullable = true)
+ |-- Physical State Code: string (nullable = true)
+ |-- Physical Postal Code: string (nullable = true)
+ |-- Physical Country: string (nullable = true)
+ |-- Postal Street: string (nullable = true)
+ |-- Postal Suburb: string (nullable = true)
+ |-- Postal State: string (nullable = true)
+ |-- Postal State Code: string (nullable = true)
+ |-- Postal Postal Code: string (nullable = true)
+ |-- Postal Country: string (nullable = true)
+ |-- Phone Number: string (nullable = true)
+ |-- Mobile Number: string (nullable = true)
+ |-- Email Address: string (nullable = true)
+ |-- Email Type: string (nullable = true)
+ |-- Payroll Company ID: integer (nullable = true)
+ |-- Payroll Company Code: string (nullable = true)
+ |-- Payroll Company Description: string (nullable = true)
+ |-- Payroll Company: string (nullable = true)
+ |-- Pay Frequency ID: integer (nullable = true)
+ |-- Pay Frequency: string (nullable = true)
+ |-- Pay Frequency Code: string (nullable = true)
+ |-- Location ID: integer (nullable = true)
+ |-- Location: string (nullable = true)
+ |-- Pay Point: string (nullable = true)
+ |-- Employment Type: string (nullable = true)
+ |-- Default Cost Account Code: string (nullable = true)
+ |-- Default Cost Account Description: string (nullable = true)
+ |-- Default Cost Account: string (nullable = true)
+ |-- Tax Pay Frequency ID: integer (nullable = true)
+ |-- Tax Pay Frequency: string (nullable = true)
+ |-- Payment Method: string (nullable = true)
+ |-- AutoPay: string (nullable = true)
+ |-- Current Period Start Date: timestamp (nullable = true)
+ |-- Employee Terminated: boolean (nullable = true)
+ |-- Termination Date: timestamp (nullable = true)
+ |-- Termination Reason: string (nullable = true)
+ |-- Contract Hours Per Day: double (nullable = true)
+ |-- Contract Days Per Week: double (nullable = true)
+ |-- Contract Hours Per Week: double (nullable = true)
+ |-- Contract Hours: double (nullable = true)
+ |-- Contract Hours Code: string (nullable = true)
+ |-- Contract Hours Description: string (nullable = true)
+ |-- Annualised Salary: string (nullable = true)
+ |-- Annualised Salary Anniversary Date: timestamp (nullable = true)
+ |-- KiwiSaver Is New Employee: string (nullable = true)
+ |-- KiwiSaver New Member: string (nullable = true)
+ |-- KiwiSaver Enrol Option Description: string (nullable = true)
+ |-- KiwiSaver Eligibility: string (nullable = true)
+ |-- KiwiSaver New Employee Status: string (nullable = true)
+ |-- KiwiSaver Opt Out Flag: string (nullable = true)
+ |-- KiwiSaver Late Opt Out Reason: string (nullable = true)
+ |-- KiwiSaver Late Opt Out Reason Description: string (nullable = true)
+ |-- KiwiSaver Late Opt Out Other Reason: string (nullable = true)
+ |-- KiwiSaver Eligibility Description: string (nullable = true)
+ |-- KiwiSaver New Employee Status Description: string (nullable = true)
+ |-- NZ Payday Last Exported ED Date: timestamp (nullable = true)
+ |-- KiwiSaver New Member Reported Date: timestamp (nullable = true)
+ |-- KiwiSaver Opt Out Date: timestamp (nullable = true)
+ |-- KiwiSaver Opt Out Reported Date: timestamp (nullable = true)
+ |-- STP Income Type: string (nullable = true)
+ |-- STP Country ID: integer (nullable = true)
+ |-- STP Country Code: string (nullable = true)
+ |-- STP Country: string (nullable = true)
+ |-- STP Cessation Reason: string (nullable = true)
+ |-- Tax Treatment Code: string (nullable = true)
+ |-- Use_Commissioners_Instalment_Rate: string (nullable = true)
+ |-- Seasonal Worker Programme: string (nullable = true)
+ |-- Medicare Levy Exemption: string (nullable = true)
+ |-- Medicare Levy Surcharge: string (nullable = true)
+ |-- Medicare Levy Surcharge Percentage: string (nullable = true)
+ |-- ATO Defined Special Category: string (nullable = true)
+ |-- Foreign Income Employee: string (nullable = true)
+ |-- Pay Period ID: integer (nullable = true)
+ |-- Period End Date: timestamp (nullable = true)
+ |-- SL Code: string (nullable = true)
+ |-- SL Description: string (nullable = true)
+ |-- AL Code: string (nullable = true)
+ |-- AL Description: string (nullable = true)
+ |-- LSL Code: string (nullable = true)
+ |-- LSL Description: string (nullable = true)
+ |-- UL Code: string (nullable = true)
+ |-- UL Description: string (nullable = true)
+ |-- Pay Comp/Add Ded Code: string (nullable = true)
+ |-- Pay Comp/Add Ded Desc: string (nullable = true)
+ |-- Shortcut Key: string (nullable = true)
+ |-- Other Leave ID: integer (nullable = true)
+ |-- Post Type: string (nullable = true)
+ |-- Period End Processed: string (nullable = true)
+ |-- Leave Start Date: timestamp (nullable = true)
+ |-- Leave End Date: timestamp (nullable = true)
+ |-- Recommence Date: timestamp (nullable = true)
+ |-- Pay Period Pay Frequency: string (nullable = true)
+ |-- Number of Periods: integer (nullable = true)
+ |-- Pay Advice Number: integer (nullable = true)
+ |-- Generate Payment: string (nullable = true)
+ |-- EFT Payment Date: timestamp (nullable = true)
+ |-- Hours: double (nullable = true)
+ |-- Days: double (nullable = true)
+ |-- Unit: double (nullable = true)
+ |-- Rate: double (nullable = true)
+ |-- Percent: double (nullable = true)
+ |-- Amount: decimal(18,2) (nullable = true)
+ |-- Loading Rate: double (nullable = true)
+ |-- Loading Percent: double (nullable = true)
+ |-- Loading Amount: double (nullable = true)
+ |-- Transaction Type: string (nullable = true)
+ |-- Hours Worked Type: string (nullable = true)
+ |-- Cost Account Code: string (nullable = true)
+ |-- Cost Account Description: string (nullable = true)
+ |-- Leave Reason Code: string (nullable = true)
+ |-- Leave Reason Description: string (nullable = true)
+ |-- Rate Factor Code: string (nullable = true)
+ |-- Rate Factor Description: string (nullable = true)
+ |-- Rate Factor: double (nullable = true)
+ |-- Pay Class Code: string (nullable = true)
+ |-- Pay Class Description: string (nullable = true)
+ |-- Addition/Deduction Type: string (nullable = true)
+ |-- Super Contribution Code: string (nullable = true)
+ |-- Super Contribution Description: string (nullable = true)
+ |-- Super Fund Code: string (nullable = true)
+ |-- Super Fund Description: string (nullable = true)
+ |-- Super Calculated On: double (nullable = true)
+ |-- Employee Pay Frequency: string (nullable = true)
+ |-- Termination Tax: double (nullable = true)
+ |-- Pay End Date for Previous Earnings: timestamp (nullable = true)
+ |-- Adjustment Pay Period Date: timestamp (nullable = true)
+ |-- Pay Advice Print Date: timestamp (nullable = true)
+ |-- Qualification Value: double (nullable = true)
+ |-- SGL Actually Paid: double (nullable = true)
+ |-- SGL Hours Worked: double (nullable = true)
+ |-- Date Super Process Completed: timestamp (nullable = true)
+ |-- SGL Age: double (nullable = true)
+ |-- Transaction Location: string (nullable = true)
+ |-- Transaction Payroll Company: string (nullable = true)
+ |-- Job Code: string (nullable = true)
+ |-- Transitional Terminiation Payment: string (nullable = true)
+ |-- Transaction Payroll Company ID: integer (nullable = true)
+ |-- Transaction Pay Point: string (nullable = true)
+ |-- Current Year: string (nullable = true)
+ |-- Year Ending: integer (nullable = true)
+ |-- Transaction ID: integer (nullable = true)
+
+
+Transactions Sample Data:
++-----------+-------------+-------+----------+-----------+--------------+-----------+-----------+-------------+---------------------+--------+-----+------+--------------+-------------------+---+-------------------+----------------+------------------------+---------------------+---------------+---------------+-------------------+--------------------+----------------+---------------------+-------------+---------------+-----------------+------------------+--------------+------------+-------------+-----------------------------+----------+------------------+--------------------+----------------------------+--------------------------------------+----------------+-------------+------------------+-----------+--------+---------+------------------------+-------------------------+--------------------------------+--------------------+--------------------+-----------------+--------------+-------+-------------------------+-------------------+----------------+------------------+----------------------+----------------------+-----------------------+--------------+-------------------+----------------------------+-----------------+----------------------------------+-------------------------+--------------------+----------------------------------+---------------------+-----------------------------+----------------------+-----------------------------+-----------------------------------------+-----------------------------------+---------------------------------+-----------------------------------------+-------------------------------+----------------------------------+----------------------+-------------------------------+---------------------------+--------------+----------------+-----------+--------------------+------------------+---------------------------------+-------------------------+-----------------------+-----------------------+----------------------------------+----------------------------+-----------------------+-------------+-------------------+-------+--------------+-------+--------------+--------+---------------+-------+--------------+---------------------+---------------------+------------+--------------+---------+--------------------+-------------------+-------------------+-------------------+------------------------+-----------------+-----------------+----------------+-------------------+-----+----+----+-------+-------+-------+------------+---------------+--------------+----------------+-----------------+-----------------+------------------------+-----------------+------------------------+----------------+-----------------------+-----------+--------------+---------------------+-----------------------+-----------------------+------------------------------+---------------+------------------------+-------------------+----------------------+---------------+----------------------------------+--------------------------+---------------------+-------------------+-----------------+----------------+----------------------------+-------+--------------------+----------------------------+--------+---------------------------------+------------------------------+---------------------+------------+-----------+--------------+
+|Employee ID|Employee Code|Surname|First Name|Middle Name|Preferred Name|Given Names|Other Names|Full Name    |Surname with Initials|Initials|Title|Gender|Marital Status|Date Of Birth      |Age|Hired Date         |Years of Service|Aboriginal/Torres Strait|Physical Street      |Physical Suburb|Physical State |Physical State Code|Physical Postal Code|Physical Country|Postal Street        |Postal Suburb|Postal State   |Postal State Code|Postal Postal Code|Postal Country|Phone Number|Mobile Number|Email Address                |Email Type|Payroll Company ID|Payroll Company Code|Payroll Company Description |Payroll Company                       |Pay Frequency ID|Pay Frequency|Pay Frequency Code|Location ID|Location|Pay Point|Employment Type         |Default Cost Account Code|Default Cost Account Description|Default Cost Account|Tax Pay Frequency ID|Tax Pay Frequency|Payment Method|AutoPay|Current Period Start Date|Employee Terminated|Termination Date|Termination Reason|Contract Hours Per Day|Contract Days Per Week|Contract Hours Per Week|Contract Hours|Contract Hours Code|Contract Hours Description  |Annualised Salary|Annualised Salary Anniversary Date|KiwiSaver Is New Employee|KiwiSaver New Member|KiwiSaver Enrol Option Description|KiwiSaver Eligibility|KiwiSaver New Employee Status|KiwiSaver Opt Out Flag|KiwiSaver Late Opt Out Reason|KiwiSaver Late Opt Out Reason Description|KiwiSaver Late Opt Out Other Reason|KiwiSaver Eligibility Description|KiwiSaver New Employee Status Description|NZ Payday Last Exported ED Date|KiwiSaver New Member Reported Date|KiwiSaver Opt Out Date|KiwiSaver Opt Out Reported Date|STP Income Type            |STP Country ID|STP Country Code|STP Country|STP Cessation Reason|Tax Treatment Code|Use_Commissioners_Instalment_Rate|Seasonal Worker Programme|Medicare Levy Exemption|Medicare Levy Surcharge|Medicare Levy Surcharge Percentage|ATO Defined Special Category|Foreign Income Employee|Pay Period ID|Period End Date    |SL Code|SL Description|AL Code|AL Description|LSL Code|LSL Description|UL Code|UL Description|Pay Comp/Add Ded Code|Pay Comp/Add Ded Desc|Shortcut Key|Other Leave ID|Post Type|Period End Processed|Leave Start Date   |Leave End Date     |Recommence Date    |Pay Period Pay Frequency|Number of Periods|Pay Advice Number|Generate Payment|EFT Payment Date   |Hours|Days|Unit|Rate   |Percent|Amount |Loading Rate|Loading Percent|Loading Amount|Transaction Type|Hours Worked Type|Cost Account Code|Cost Account Description|Leave Reason Code|Leave Reason Description|Rate Factor Code|Rate Factor Description|Rate Factor|Pay Class Code|Pay Class Description|Addition/Deduction Type|Super Contribution Code|Super Contribution Description|Super Fund Code|Super Fund Description  |Super Calculated On|Employee Pay Frequency|Termination Tax|Pay End Date for Previous Earnings|Adjustment Pay Period Date|Pay Advice Print Date|Qualification Value|SGL Actually Paid|SGL Hours Worked|Date Super Process Completed|SGL Age|Transaction Location|Transaction Payroll Company |Job Code|Transitional Terminiation Payment|Transaction Payroll Company ID|Transaction Pay Point|Current Year|Year Ending|Transaction ID|
++-----------+-------------+-------+----------+-----------+--------------+-----------+-----------+-------------+---------------------+--------+-----+------+--------------+-------------------+---+-------------------+----------------+------------------------+---------------------+---------------+---------------+-------------------+--------------------+----------------+---------------------+-------------+---------------+-----------------+------------------+--------------+------------+-------------+-----------------------------+----------+------------------+--------------------+----------------------------+--------------------------------------+----------------+-------------+------------------+-----------+--------+---------+------------------------+-------------------------+--------------------------------+--------------------+--------------------+-----------------+--------------+-------+-------------------------+-------------------+----------------+------------------+----------------------+----------------------+-----------------------+--------------+-------------------+----------------------------+-----------------+----------------------------------+-------------------------+--------------------+----------------------------------+---------------------+-----------------------------+----------------------+-----------------------------+-----------------------------------------+-----------------------------------+---------------------------------+-----------------------------------------+-------------------------------+----------------------------------+----------------------+-------------------------------+---------------------------+--------------+----------------+-----------+--------------------+------------------+---------------------------------+-------------------------+-----------------------+-----------------------+----------------------------------+----------------------------+-----------------------+-------------+-------------------+-------+--------------+-------+--------------+--------+---------------+-------+--------------+---------------------+---------------------+------------+--------------+---------+--------------------+-------------------+-------------------+-------------------+------------------------+-----------------+-----------------+----------------+-------------------+-----+----+----+-------+-------+-------+------------+---------------+--------------+----------------+-----------------+-----------------+------------------------+-----------------+------------------------+----------------+-----------------------+-----------+--------------+---------------------+-----------------------+-----------------------+------------------------------+---------------+------------------------+-------------------+----------------------+---------------+----------------------------------+--------------------------+---------------------+-------------------+-----------------+----------------+----------------------------+-------+--------------------+----------------------------+--------+---------------------------------+------------------------------+---------------------+------------+-----------+--------------+
+|192        |C2S23        |ARAYA  |ANTONIA   |           |              |ANTONIA    |           |ANTONIA ARAYA|ARAYA A.             |A.      |Ms   |Female|Not Applicable|2002-10-22 00:00:00|22 |2025-06-23 00:00:00|0               |Unknown                 |11/44 Whitmore Square|Adelaide       |South Australia|SA                 |5000                |Australia       |11/44 Whitmore Square|Adelaide     |South Australia|SA               |5000              |Australia     |            |0423 456 789 |antonia.araya@micropay.com.au|Work      |2                 |MPAYRCT             |MicrOpay Recruitment Company|MPAYRCT - MicrOpay Recruitment Company|1               |Weekly       |1W01              |4          |ADELAIDE|PROD     |FP - Full-time Permanent|50-90                    |SA Finance                      |50-90               |0                   |Weekly           |Transfer EFT  |Yes    |2025-08-01 00:00:00      |false              |NULL            |NULL              |7.5                   |5.0                   |37.5                   |37.5          |FT37.5             |7.50 HRS/DAY for 5 DAYS/WEEK|No               |1899-12-30 00:00:00               |                         |No                  |NULL                              |NULL                 |NULL                         |NULL                  |NULL                         |NULL                                     |NULL                               |NULL                             |NULL                                     |1899-12-31 00:00:00            |NULL                              |NULL                  |NULL                           |WHM - Working Holiday Maker|46            |CL              |Chile      |                    |HRXXXX            |No                               |No                       |No                     |No                     |                                  |                            |No                     |2839         |2025-07-03 00:00:00|NULL   |NULL          |NULL   |NULL          |NULL    |NULL           |NULL   |NULL          |Normal               |Normal Pay           |N           |0             |Timesheet|Yes                 |2025-07-03 00:00:00|2025-07-03 00:00:00|1899-12-30 00:00:00|Weekly                  |1                |1                |Yes             |2025-07-03 00:00:00|37.5 |5.0 |0.0 |29.9232|0.0    |1122.12|0.0         |0.0            |0.0           |Auto Pay        |Normal           |50-90            |SA Finance              |NULL             |NULL                    |NULL            |NULL                   |0.0        |NULL          |NULL                 |Amount                 |NULL                   |NULL                          |NULL           |NULL                    |0.0                |Weekly                |0.0            |2025-07-03 00:00:00               |NULL                      |2025-07-03 00:00:00  |0.0                |0.0              |0.0             |1899-12-30 00:00:00         |22.0   |ADELAIDE            |MicrOpay Recruitment Company|        |No                               |2                             |PROD                 |Yes         |2026       |204971        |
+|192        |C2S23        |ARAYA  |ANTONIA   |           |              |ANTONIA    |           |ANTONIA ARAYA|ARAYA A.             |A.      |Ms   |Female|Not Applicable|2002-10-22 00:00:00|22 |2025-06-23 00:00:00|0               |Unknown                 |11/44 Whitmore Square|Adelaide       |South Australia|SA                 |5000                |Australia       |11/44 Whitmore Square|Adelaide     |South Australia|SA               |5000              |Australia     |            |0423 456 789 |antonia.araya@micropay.com.au|Work      |2                 |MPAYRCT             |MicrOpay Recruitment Company|MPAYRCT - MicrOpay Recruitment Company|1               |Weekly       |1W01              |4          |ADELAIDE|PROD     |FP - Full-time Permanent|50-90                    |SA Finance                      |50-90               |0                   |Weekly           |Transfer EFT  |Yes    |2025-08-01 00:00:00      |false              |NULL            |NULL              |7.5                   |5.0                   |37.5                   |37.5          |FT37.5             |7.50 HRS/DAY for 5 DAYS/WEEK|No               |1899-12-30 00:00:00               |                         |No                  |NULL                              |NULL                 |NULL                         |NULL                  |NULL                         |NULL                                     |NULL                               |NULL                             |NULL                                     |1899-12-31 00:00:00            |NULL                              |NULL                  |NULL                           |WHM - Working Holiday Maker|46            |CL              |Chile      |                    |HRXXXX            |No                               |No                       |No                     |No                     |                                  |                            |No                     |2839         |2025-07-03 00:00:00|NULL   |NULL          |NULL   |NULL          |NULL    |NULL           |NULL   |NULL          |Tax                  |Tax                  |            |NULL          |Timesheet|Yes                 |1900-01-01 00:00:00|1900-01-01 00:00:00|NULL               |Weekly                  |1                |1                |Yes             |2025-07-03 00:00:00|0.0  |0.0 |0.0 |0.0    |0.0    |168.00 |0.0         |0.0            |0.0           |Tax             |Normal           |50-90            |SA Finance              |NULL             |NULL                    |NULL            |NULL                   |0.0        |NULL          |NULL                 |Amount                 |NULL                   |NULL                          |NULL           |NULL                    |NULL               |Weekly                |NULL           |NULL                              |NULL                      |2025-07-03 00:00:00  |NULL               |NULL             |NULL            |NULL                        |NULL   |ADELAIDE            |MicrOpay Recruitment Company|        |No                               |2                             |PROD                 |Yes         |2026       |205072        |
+|192        |C2S23        |ARAYA  |ANTONIA   |           |              |ANTONIA    |           |ANTONIA ARAYA|ARAYA A.             |A.      |Ms   |Female|Not Applicable|2002-10-22 00:00:00|22 |2025-06-23 00:00:00|0               |Unknown                 |11/44 Whitmore Square|Adelaide       |South Australia|SA                 |5000                |Australia       |11/44 Whitmore Square|Adelaide     |South Australia|SA               |5000              |Australia     |            |0423 456 789 |antonia.araya@micropay.com.au|Work      |2                 |MPAYRCT             |MicrOpay Recruitment Company|MPAYRCT - MicrOpay Recruitment Company|1               |Weekly       |1W01              |4          |ADELAIDE|PROD     |FP - Full-time Permanent|50-90                    |SA Finance                      |50-90               |0                   |Weekly           |Transfer EFT  |Yes    |2025-08-01 00:00:00      |false              |NULL            |NULL              |7.5                   |5.0                   |37.5                   |37.5          |FT37.5             |7.50 HRS/DAY for 5 DAYS/WEEK|No               |1899-12-30 00:00:00               |                         |No                  |NULL                              |NULL                 |NULL                         |NULL                  |NULL                         |NULL                                     |NULL                               |NULL                             |NULL                                     |1899-12-31 00:00:00            |NULL                              |NULL                  |NULL                           |WHM - Working Holiday Maker|46            |CL              |Chile      |                    |HRXXXX            |No                               |No                       |No                     |No                     |                                  |                            |No                     |2839         |2025-07-03 00:00:00|NULL   |NULL          |NULL   |NULL          |NULL    |NULL           |NULL   |NULL          |Super                |Superannuation       |            |NULL          |Timesheet|Yes                 |2025-06-27 00:00:00|2025-07-03 00:00:00|NULL               |Weekly                  |1                |1                |Yes             |2025-07-03 00:00:00|0.0  |0.0 |0.0 |0.0    |0.0    |134.65 |0.0         |0.0            |0.0           |Super           |Normal           |50-90            |SA Finance              |NULL             |NULL                    |NULL            |NULL                   |0.0        |NULL          |NULL                 |Amount                 |21                     |12% SGL                       |AES            |AUSTRALIAN ETHICAL SUPER|NULL               |Weekly                |NULL           |NULL                              |NULL                      |2025-07-03 00:00:00  |NULL               |NULL             |NULL            |NULL                        |NULL   |ADELAIDE            |MicrOpay Recruitment Company|        |No                               |2                             |PROD                 |Yes         |2026       |205118        |
+|192        |C2S23        |ARAYA  |ANTONIA   |           |              |ANTONIA    |           |ANTONIA ARAYA|ARAYA A.             |A.      |Ms   |Female|Not Applicable|2002-10-22 00:00:00|22 |2025-06-23 00:00:00|0               |Unknown                 |11/44 Whitmore Square|Adelaide       |South Australia|SA                 |5000                |Australia       |11/44 Whitmore Square|Adelaide     |South Australia|SA               |5000              |Australia     |            |0423 456 789 |antonia.araya@micropay.com.au|Work      |2                 |MPAYRCT             |MicrOpay Recruitment Company|MPAYRCT - MicrOpay Recruitment Company|1               |Weekly       |1W01              |4          |ADELAIDE|PROD     |FP - Full-time Permanent|50-90                    |SA Finance                      |50-90               |0                   |Weekly           |Transfer EFT  |Yes    |2025-08-01 00:00:00      |false              |NULL            |NULL              |7.5                   |5.0                   |37.5                   |37.5          |FT37.5             |7.50 HRS/DAY for 5 DAYS/WEEK|No               |1899-12-30 00:00:00               |                         |No                  |NULL                              |NULL                 |NULL                         |NULL                  |NULL                         |NULL                                     |NULL                               |NULL                             |NULL                                     |1899-12-31 00:00:00            |NULL                              |NULL                  |NULL                           |WHM - Working Holiday Maker|46            |CL              |Chile      |                    |HRXXXX            |No                               |No                       |No                     |No                     |                                  |                            |No                     |2839         |2025-07-03 00:00:00|NULL   |NULL          |NULL   |NULL          |NULL    |NULL           |NULL   |NULL          |NetPay               |Net Pay              |            |NULL          |Timesheet|Yes                 |2025-07-03 00:00:00|2025-07-03 00:00:00|NULL               |Weekly                  |1                |1                |Yes             |2025-07-03 00:00:00|0.0  |0.0 |0.0 |0.0    |0.0    |954.12 |0.0         |0.0            |0.0           |Net Pay         |Normal           |50-90            |SA Finance              |NULL             |NULL                    |NULL            |NULL                   |0.0        |NULL          |NULL                 |Amount                 |NULL                   |NULL                          |NULL           |NULL                    |NULL               |Weekly                |NULL           |NULL                              |NULL                      |2025-07-03 00:00:00  |NULL               |NULL             |NULL            |NULL                        |NULL   |ADELAIDE            |MicrOpay Recruitment Company|        |No                               |2                             |PROD                 |Yes         |2026       |205157        |
+|192        |C2S23        |ARAYA  |ANTONIA   |           |              |ANTONIA    |           |ANTONIA ARAYA|ARAYA A.             |A.      |Ms   |Female|Not Applicable|2002-10-22 00:00:00|22 |2025-06-23 00:00:00|0               |Unknown                 |11/44 Whitmore Square|Adelaide       |South Australia|SA                 |5000                |Australia       |11/44 Whitmore Square|Adelaide     |South Australia|SA               |5000              |Australia     |            |0423 456 789 |antonia.araya@micropay.com.au|Work      |2                 |MPAYRCT             |MicrOpay Recruitment Company|MPAYRCT - MicrOpay Recruitment Company|1               |Weekly       |1W01              |4          |ADELAIDE|PROD     |FP - Full-time Permanent|50-90                    |SA Finance                      |50-90               |0                   |Weekly           |Transfer EFT  |Yes    |2025-08-01 00:00:00      |false              |NULL            |NULL              |7.5                   |5.0                   |37.5                   |37.5          |FT37.5             |7.50 HRS/DAY for 5 DAYS/WEEK|No               |1899-12-30 00:00:00               |                         |No                  |NULL                              |NULL                 |NULL                         |NULL                  |NULL                         |NULL                                     |NULL                               |NULL                             |NULL                                     |1899-12-31 00:00:00            |NULL                              |NULL                  |NULL                           |WHM - Working Holiday Maker|46            |CL              |Chile      |                    |HRXXXX            |No                               |No                       |No                     |No                     |                                  |                            |No                     |2841         |2025-07-10 00:00:00|NULL   |NULL          |NULL   |NULL          |NULL    |NULL           |NULL   |NULL          |Normal               |Normal Pay           |N           |0             |Timesheet|Yes                 |2025-07-10 00:00:00|2025-07-10 00:00:00|1899-12-30 00:00:00|Weekly                  |1                |1                |Yes             |2025-07-11 00:00:00|37.5 |5.0 |0.0 |29.9232|0.0    |1122.12|0.0         |0.0            |0.0           |Auto Pay        |Normal           |50-90            |SA Finance              |NULL             |NULL                    |NULL            |NULL                   |0.0        |NULL          |NULL                 |Amount                 |NULL                   |NULL                          |NULL           |NULL                    |0.0                |Weekly                |0.0            |2025-07-10 00:00:00               |NULL                      |2025-07-11 00:00:00  |0.0                |0.0              |0.0             |1899-12-30 00:00:00         |22.0   |ADELAIDE            |MicrOpay Recruitment Company|        |No                               |2                             |PROD                 |Yes         |2026       |205191        |
++-----------+-------------+-------+----------+-----------+--------------+-----------+-----------+-------------+---------------------+--------+-----+------+--------------+-------------------+---+-------------------+----------------+------------------------+---------------------+---------------+---------------+-------------------+--------------------+----------------+---------------------+-------------+---------------+-----------------+------------------+--------------+------------+-------------+-----------------------------+----------+------------------+--------------------+----------------------------+--------------------------------------+----------------+-------------+------------------+-----------+--------+---------+------------------------+-------------------------+--------------------------------+--------------------+--------------------+-----------------+--------------+-------+-------------------------+-------------------+----------------+------------------+----------------------+----------------------+-----------------------+--------------+-------------------+----------------------------+-----------------+----------------------------------+-------------------------+--------------------+----------------------------------+---------------------+-----------------------------+----------------------+-----------------------------+-----------------------------------------+-----------------------------------+---------------------------------+-----------------------------------------+-------------------------------+----------------------------------+----------------------+-------------------------------+---------------------------+--------------+----------------+-----------+--------------------+------------------+---------------------------------+-------------------------+-----------------------+-----------------------+----------------------------------+----------------------------+-----------------------+-------------+-------------------+-------+--------------+-------+--------------+--------+---------------+-------+--------------+---------------------+---------------------+------------+--------------+---------+--------------------+-------------------+-------------------+-------------------+------------------------+-----------------+-----------------+----------------+-------------------+-----+----+----+-------+-------+-------+------------+---------------+--------------+----------------+-----------------+-----------------+------------------------+-----------------+------------------------+----------------+-----------------------+-----------+--------------+---------------------+-----------------------+-----------------------+------------------------------+---------------+------------------------+-------------------+----------------------+---------------+----------------------------------+--------------------------+---------------------+-------------------+-----------------+----------------+----------------------------+-------+--------------------+----------------------------+--------+---------------------------------+------------------------------+---------------------+------------+-----------+--------------+
+only showing top 5 rows
+
+=== DATA QUALITY CHECKS ===
+
+Transactions - Transaction ID nulls: 0
+Transactions - Employee ID nulls: 0
+Transactions - Employee Code nulls: 0
+
+=== BUSINESS LOGIC VALIDATION DATA ===
+Transaction Types Found: ['Super', 'Tax', 'Auto Pay', 'Net Pay', 'Hours By Rate']
+Post Types Found: ['Timesheet']
+✅ Added Connection_Name column with value: 'MicrOpay_AU2'
+✅ Cleaned column names for Delta Lake compatibility
+Records with Connection_Name: 24
+
+Cleaned column names (first 10): ['Employee_ID', 'Employee_Code', 'Surname', 'First_Name', 'Middle_Name', 'Preferred_Name', 'Given_Names', 'Other_Names', 'Full_Name', 'Surname_with_Initials']
+
+Sample data with Connection_Name:
++-------------+-------+----------------+---------------+
+|Employee_Code|Surname|Transaction_Type|Connection_Name|
++-------------+-------+----------------+---------------+
+|C2S23        |ARAYA  |Auto Pay        |MicrOpay_AU2   |
+|C2S23        |ARAYA  |Tax             |MicrOpay_AU2   |
+|C2S23        |ARAYA  |Super           |MicrOpay_AU2   |
+|C2S23        |ARAYA  |Net Pay         |MicrOpay_AU2   |
+|C2S23        |ARAYA  |Auto Pay        |MicrOpay_AU2   |
++-------------+-------+----------------+---------------+
+only showing top 5 rows
+
+Calculated columns added: Costing_Sort_Order, Costing_Amount
+Applying business logic transformations...
+✅ Complex business logic transformations applied to Amount and Hours
+Cleaning ancient dates in columns: ['Date_Of_Birth', 'Hired_Date', 'Current_Period_Start_Date', 'Termination_Date', 'Annualised_Salary_Anniversary_Date', 'NZ_Payday_Last_Exported_ED_Date', 'KiwiSaver_New_Member_Reported_Date', 'KiwiSaver_Opt_Out_Date', 'KiwiSaver_Opt_Out_Reported_Date', 'Period_End_Date', 'Leave_Start_Date', 'Leave_End_Date', 'Recommence_Date', 'EFT_Payment_Date', 'Pay_End_Date_for_Previous_Earnings', 'Adjustment_Pay_Period_Date', 'Pay_Advice_Print_Date', 'Date_Super_Process_Completed']
+✅ Ancient dates cleaned (dates before 1900 set to null)
+⚠️  Found 24 ancient dates in column 'Annualised_Salary_Anniversary_Date' - cleaned to null
+⚠️  Found 24 ancient dates in column 'NZ_Payday_Last_Exported_ED_Date' - cleaned to null
+⚠️  Found 6 ancient dates in column 'Recommence_Date' - cleaned to null
+⚠️  Found 6 ancient dates in column 'Date_Super_Process_Completed' - cleaned to null
+=== POST-TRANSFORMATION VALIDATION ===
+Null Amounts after transformation: 0
+Null Hours after transformation: 0
+Amount Distribution - Positive: 18, Negative: 6, Zero: 0
+
+Sample of Final Transformed Data:
++-------------+-------+---------+----------------+-------+-----+--------------+
+|Employee_Code|Surname|Post_Type|Transaction_Type|Amount |Hours|Costing_Amount|
++-------------+-------+---------+----------------+-------+-----+--------------+
+|C2S23        |ARAYA  |Timesheet|Auto Pay        |1122.12|37.5 |1122.12       |
+|C2S23        |ARAYA  |Timesheet|Tax             |-168.00|-0.0 |168.00        |
+|C2S23        |ARAYA  |Timesheet|Super           |134.65 |0.0  |134.65        |
+|C2S23        |ARAYA  |Timesheet|Net Pay         |954.12 |0.0  |954.12        |
+|C2S23        |ARAYA  |Timesheet|Auto Pay        |1122.12|37.5 |1122.12       |
+|C2S23        |ARAYA  |Timesheet|Tax             |-168.00|-0.0 |168.00        |
+|C2S23        |ARAYA  |Timesheet|Super           |134.65 |0.0  |134.65        |
+|C2S23        |ARAYA  |Timesheet|Net Pay         |954.12 |0.0  |954.12        |
+|C2S23        |ARAYA  |Timesheet|Auto Pay        |1122.12|37.5 |1122.12       |
+|C2S23        |ARAYA  |Timesheet|Tax             |-168.00|-0.0 |168.00        |
++-------------+-------+---------+----------------+-------+-----+--------------+
+only showing top 10 rows
+
+Selected columns: 120
+Missing columns: 3
+Missing columns: ['Employee_Payroll_Company', 'Employee_Payroll_Company_ID', 'ADD_Ded_Category'] 
+Final dataset shape: 24 rows, 120 columns
+✅ Successfully wrote 24 records to table 'Opt_Employee_Trans_Costing'
+✅ Verification: Table 'Opt_Employee_Trans_Costing' contains 24 records
+============================================================
+ETL EXECUTION SUMMARY
+============================================================
+📊 Source Tables:
+   • eivAdditionsDeductions
+   • _ipvRBEmpTransCostingALL
+🎯 Target Table: Opt_Employee_Trans_Costing
+⚙️  Configuration:
+   • Connection Name Value: 'MicrOpay_AU2' (hardcoded)
+📈 Processing Results:
+   • Total Records Processed: 24
+   • Total Columns: 120
+✨ Transformations Applied:
+   • Connection Name added as literal value
+   • Complex Amount/Hours business logic
+   • Costing calculations
+
+📋 Final Output Sample:
+Show less
+Traceback (most recent call last):
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.11/site-packages/IPython/core/interactiveshell.py", line 3553, in run_code
+    exec(code_obj, self.user_global_ns, self.user_ns)
+  File "/tmp/ipykernel_6673/1490050605.py", line 5, in <module>
+    import builtin.fabric_etl_notebook as fabric_etl_notebook
+  File "/mnt/var/hadoop/tmp/nm-local-dir/usercache/trusted-service-user/appcache/application_1761558387869_0001/container_1761558387869_0001_01_000001/builtin/fabric_etl_notebook.py", line 726, in <module>
+    spark.sparkContext.statusTracker().getExecutorInfos()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'StatusTracker' object has no attribute 'getExecutorInfos'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.11/site-packages/IPython/core/interactiveshell.py", line 2144, in showtraceback
+    stb = self.InteractiveTB.structured_traceback(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.11/site-packages/IPython/core/ultratb.py", line 1435, in structured_traceback
+    return FormattedTB.structured_traceback(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.11/site-packages/IPython/core/ultratb.py", line 1326, in structured_traceback
+    return VerboseTB.structured_traceback(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.11/site-packages/IPython/core/ultratb.py", line 1173, in structured_traceback
+    formatted_exception = self.format_exception_as_a_whole(etype, evalue, etb, number_of_lines_of_context,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.11/site-packages/IPython/core/ultratb.py", line 1088, in format_exception_as_a_whole
+    frames.append(self.format_record(record))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.11/site-packages/IPython/core/ultratb.py", line 970, in format_record
+    frame_info.lines, Colors, self.has_colors, lvals
+    ^^^^^^^^^^^^^^^^
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.11/site-packages/IPython/core/ultratb.py", line 792, in lines
+    return self._sd.lines
+           ^^^^^^^^^^^^^^
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.11/site-packages/stack_data/utils.py", line 145, in cached_property_wrapper
+    value = obj.__dict__[self.func.__name__] = self.func(obj)
+                                               ^^^^^^^^^^^^^^
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.11/site-packages/stack_data/core.py", line 698, in lines
+    pieces = self.included_pieces
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.11/site-packages/stack_data/utils.py", line 145, in cached_property_wrapper
+    value = obj.__dict__[self.func.__name__] = self.func(obj)
+                                               ^^^^^^^^^^^^^^
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.11/site-packages/stack_data/core.py", line 649, in included_pieces
+    pos = scope_pieces.index(self.executing_piece)
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.11/site-packages/stack_data/utils.py", line 145, in cached_property_wrapper
+    value = obj.__dict__[self.func.__name__] = self.func(obj)
+                                               ^^^^^^^^^^^^^^
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.11/site-packages/stack_data/core.py", line 628, in executing_piece
+    return only(
+           ^^^^^
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.11/site-packages/executing/executing.py", line 164, in only
+    raise NotOneValueFound('Expected one value, found 0')
+executing.executing.NotOneValueFound: Expected one value, found 0
